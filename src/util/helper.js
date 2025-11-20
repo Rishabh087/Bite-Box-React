@@ -1,5 +1,12 @@
-export function filterCard(allrestaurant , searchText){
-  const filterdata =   allrestaurant.filter((restaurant) => restaurant?.info.name?.toLowerCase().includes(searchText));
-  return filterdata ;   
 
+export function filterCard(allrestaurant, searchText) {
+
+  const searchLower = searchText ? searchText.toLowerCase() : "";
+
+  const filterdata = allrestaurant.filter((restaurant) => {
+
+    return restaurant?.name?.toLowerCase().includes(searchLower);
+  });
+
+  return filterdata;
 }

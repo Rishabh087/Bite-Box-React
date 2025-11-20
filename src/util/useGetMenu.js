@@ -1,22 +1,26 @@
-import {  useState , useEffect } from "react";
-import { MENU_API  } from "./contants.js";
-import { jsx } from "react/jsx-runtime";
+import { useState, useEffect } from "react";
+import MOCK_MENU_DATA from "./mockMenuData.js";
+
 const useGetMenu = (resId) => {
-const [restaurant , setRestaurant ] = useState(null);
-    // do the api calling to get data 
+    const [restaurant, setRestaurant] = useState(null);
 
-    useEffect(() => { getRestaurantinfo() } , [] ) ;
+    useEffect(() => {
+        if (resId) {
+            getRestaurantInfo();
+        }
+    }, [resId]);
 
-async function getRestaurantinfo(){
+    function getRestaurantInfo() {
+        const menuData = MOCK_MENU_DATA[resId];
 
-    const data =  await fetch(MENU_API + resId);
-    const json = await data.json() ;
-    setRestaurant(json.data);
-}  
-useEffect(() => {
-    console.log("Updated restaurant state:", restaurant);
-  }, [restaurant]);
-return restaurant ;
+        const timer = setTimeout(() => {
+            setRestaurant(menuData || false);
+        }, 500);
+
+        return () => clearTimeout(timer);
+    }
+
+    return restaurant;
 }
 
-export default useGetMenu ;  
+export default useGetMenu;

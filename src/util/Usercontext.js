@@ -1,14 +1,14 @@
-import { createContext  } from "react";
+import { createContext } from "react";
 
 const Usercontext = createContext(
 
     {
-user : {
-name : "Dummy Name" ,
-email: "dummyemail@gmail.com"
-}
+        user: {
+            name: "Dummy Name",
+            email: "dummyemail@gmail.com"
+        }
     }
-) ;
+);
 
-export default Usercontext ;
+export default Usercontext;
 

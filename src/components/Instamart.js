@@ -1,113 +1,61 @@
-// import { useState } from "react"
-
-// const Section = ({title , description , isOnline , setIsOnline , setVisibleSection}) =>{
-
-//     // const [isOnline , setIsOnline] = useState(false)  ; power is taken by the parent
-
-//     return(
-//     <>
-//     <div className="border border-black p-2 m-2">
-//     <h3 className="font-bold texl-xl ">{title}</h3>
-//     {isOnline ?
-//     (<button className="cursor-pointer underline mt-2" onClick={() => setIsOnline("")}>Hide</button>):
-//     (<button className="cursor-pointer underline mt-2" onClick={() => setIsOnline(true)}>Show</button>)
-//     }
-//     {isOnline && <p className="pt-1">{description}</p> }
-//   </div>
-//     </>
-//     )
-
-// }
-
-// const Instamart = () =>{
-
-//     const [visibleSection , setVisibleSection ] = useState("")
-
-//     return(
-//     <>
-//     <h1 className="text-3xl p-2 m-2 font-bold">Instamart</h1>
-//     <Section
-//      title={"About Instamart"}
-//       description={"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
-//       }
-//       isOnline ={visibleSection === "about"}
-//       setIsOnline={()=> setVisibleSection("about")}
-      
-//       />
-//     <Section title={"Support Instamart"} description={"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
-//     }
-//     isOnline ={visibleSection === "support"}
-//     setIsOnline={()=>setVisibleSection("support")}
-//     />
-//     <Section title={"Team Instamart"} description={"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"   
-//     }
-//     isOnline ={visibleSection === "team"}
-//     setIsOnline={()=>setVisibleSection("team")}
-//     />
-//     </>)
-// }
-
-// export default Instamart ;
-
-
 
 import { useState } from "react";
-
-const Section = ({ title, description, isOnline, setIsOnline }) => {
+const Section = ({ title, description, isVisible, setIsVisible }) => {
   return (
-    <div className="border border-orange-300 bg-orange-50 rounded-xl p-4 m-4 shadow-sm">
-      <div className="flex justify-between items-center">
-        <h3 className="font-bold text-xl text-[#d44a28]">{title}</h3>
-        {isOnline ? (
-          <button
-            className="text-sm text-avocado-green underline hover:text-[#74a14e] transition"
-            onClick={() => setIsOnline("")}
-          >
-            Hide
-          </button>
-        ) : (
-          <button
-            className="text-sm text-avocado-green underline hover:text-[#74a14e] transition"
-            onClick={() => setIsOnline(true)}
-          >
-            Show
-          </button>
-        )}
+    <div className="border border-slate-400 bg-gray-700 rounded-lg p-4 mb-4 shadow-lg">
+      <div className="flex justify-between items-center cursor-pointer" onClick={setIsVisible}>
+        <h3 className="font-semibold text-xl text-orange-300">{title}</h3>
+        <button className="text-sm text-green-400 underline hover:text-green-500 transition">
+          {isVisible ? "Hide" : "Show"}
+        </button>
       </div>
-      {isOnline && <p className="mt-3 text-gray-700 text-sm leading-relaxed">{description}</p>}
+      {isVisible && <p className="mt-3 text-gray-300 text-base leading-relaxed">{description}</p>}
     </div>
   );
 };
 
 const Instamart = () => {
-  const [visibleSection, setVisibleSection] = useState("");
+
+  const [visibleSection, setVisibleSection] = useState(null);
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-extrabold text-center text-[#f97316] mt-6 mb-4">
-        Instamart
-      </h1>
+    <div className="flex flex-col items-center py-12 px-4 bg-slate-300 min-h-[70vh]">
+      <div className="w-full max-w-3xl bg-slate-400 rounded-xl shadow-2xl p-8 md:p-10 border border-orange-400">
 
-      <Section
-        title="About Instamart"
-        description="Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium..."
-        isOnline={visibleSection === "about"}
-        setIsOnline={() => setVisibleSection("about")}
-      />
+        <h1 className="text-2xl font-bold text-black mb-6 text-center border-b-2 border-black pb-4">
+          Instamart: 10 Minute Delivery
+        </h1>
 
-      <Section
-        title="Support Instamart"
-        description="Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit..."
-        isOnline={visibleSection === "support"}
-        setIsOnline={() => setVisibleSection("support")}
-      />
+        <p className="text-black leading-relaxed text-lg mb-8 text-center">
+          Instamart is Swiggy's take on instant grocery delivery, prioritizing speed and efficiency.
+          This section demonstrates code splitting and lazy loading capabilities using React's `Suspense`.
+          Explore the accordions below to understand its core structure and teams.
+        </p>
 
-      <Section
-        title="Team Instamart"
-        description="Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur..."
-        isOnline={visibleSection === "team"}
-        setIsOnline={() => setVisibleSection("team")}
-      />
+        <div className="space-y-4">
+          <Section
+            title="About Instamart"
+            description="Instamart focuses on ultra-fast delivery (usually under 15 minutes) of daily essentials and groceries. The service leverages a dense network of dark stores to fulfill orders quickly, minimizing travel time and maximizing efficiency in urban environments."
+            isVisible={visibleSection === "about"} // Check if "about" section is visible
+            setIsVisible={() => setVisibleSection(visibleSection === "about" ? null : "about")} // Toggle "about"
+          />
+
+          <Section
+            title="Support Instamart"
+            description="The support structure is designed for high-volume, quick-resolution inquiries typical of a logistics-heavy operation. Support channels include in-app chat and priority resolution for order issues related to speed or item quality."
+            isVisible={visibleSection === "support"} // Check if "support" section is visible
+            setIsVisible={() => setVisibleSection(visibleSection === "support" ? null : "support")} // Toggle "support"
+          />
+
+          <Section
+            title="Team Instamart"
+            description="The Instamart team includes logistics analysts, supply chain experts, full-stack engineers, and dedicated operations managers, all working in tandem to maintain the challenging 10-15 minute delivery promise."
+            isVisible={visibleSection === "team"} // Check if "team" section is visible
+            setIsVisible={() => setVisibleSection(visibleSection === "team" ? null : "team")} // Toggle "team"
+          />
+        </div>
+
+      </div>
     </div>
   );
 };
